@@ -33,6 +33,20 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
 ## Verify changes
 
 In this starter, run `npm ci` on a fresh checkout, `npm run dev` for live edits
-and `npm run build` for type checking and bundling. Use the
-[two-player test](docs/local-development.md) at [plot.game/dev](https://plot.game/dev)
-for multiplayer changes. Report what you tested and any checks still outstanding.
+and `npm run build` for type checking and bundling.
+
+Keep the local dev server bound to a LAN-accessible socket (`server.host: true`
+in [`vite.config.ts`](vite.config.ts), or `0.0.0.0` if you switch stacks) so
+phones and other computers on the same network can load the game when they join
+the Plot party.
+
+To make playtesting effortless, run the dev server, find this machine’s local
+LAN IPv4 address (preferring a `192.` or `10.` address over `localhost`, since
+`plot.game/dev` allows plain HTTP for those LAN ranges and every device in the
+party loads the same URL), and give the creator a prefilled
+`https://plot.game/dev?...` link with GET parameters set for the game’s URL,
+metadata and permissions so they can jump straight in and launch. Consult
+[Plot’s local development guide](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters)
+for the current GET parameter reference (do not duplicate it here), and follow
+[the agent guide](docs/agents/README.md). Report what you tested and any checks
+still outstanding.

@@ -6,5 +6,7 @@ export default defineConfig({
   base: './',
   // Keep the Plot SDK notice in production bundles.
   build: { rolldownOptions: { output: { comments: { legal: true } } } },
-  server: { port: 5173, strictPort: true },
+  // Bind to all network interfaces so phones and other LAN devices can load the game in a Plot party.
+  server: { host: true, port: 5173, strictPort: true },
+  preview: { host: true },
 })

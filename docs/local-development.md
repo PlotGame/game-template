@@ -12,25 +12,40 @@ npm ci
 npm run dev
 ```
 
-Keep the terminal open. Visit the URL Vite prints, usually
-[http://localhost:5173/](http://localhost:5173/). Opening it directly gives you a
-standalone preview for UI work. The SDK needs a session launched through Plot to
-connect. If you replace Vite, use your own server's URL in the same steps below.
+Keep the terminal open. Because [`vite.config.ts`](../vite.config.ts) sets
+`host: true`, Vite binds to all network interfaces and prints both a `Local`
+URL (usually [http://localhost:5173/](http://localhost:5173/)) and a `Network`
+LAN URL (such as `http://192.168.1.20:5173/`). Opening either directly gives
+you a standalone preview for UI work. The SDK needs a session launched through
+Plot to connect. If you replace Vite, keep your server bound to a LAN-accessible
+interface (`0.0.0.0`) so phones and other devices on your network can join.
 
 ## Launch through Plot
 
 1. Open [plot.game/dev](https://plot.game/dev) in a regular browser window.
-2. Paste the full server URL into **Game URL**. You can skip the other fields.
+2. Paste your server’s `Network` LAN URL (for example
+   `http://192.168.1.20:5173/` or `http://10.0.0.20:5173/`) into **Game URL** so
+   phones and other computers on the same Wi-Fi can join too, or use
+   `http://localhost:5173/` if you are only testing on one computer. You can
+   skip the other fields.
 3. Choose **Open Party** and **Start a party**. A guest profile works.
-4. For a second player, choose **Copy invite link** and open the link in an
-   Incognito window on the same computer. Join as a different guest. Only the
-   host needs to fill out the development page.
+4. For a second player, choose **Copy invite link** and open it on a phone on
+   the same network or in an Incognito window on the same computer. Join as a
+   different guest. Only the host needs to fill out the development page.
 5. Close the party panel in the host window and choose **Start development game**.
    Both copies of the starter should show **Connected to Plot · 2 players**.
    You can also start alone and watch the count change when someone joins.
 
 Additional [Chrome Incognito windows share a session](https://support.google.com/chrome/answer/95464).
-Use separate browser profiles or different browsers for more players.
+Use phones, separate browser profiles, or different browsers for more players.
+
+### Prefill `plot.game/dev` with GET parameters
+
+You (or a coding agent or script) can prefill every field on `plot.game/dev`
+from a link using GET query parameters so you can jump straight to starting a
+party and clicking **Start development game**. See
+[Plot’s local development guide](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters)
+for the supported parameter names, accepted values, defaults, and examples.
 
 ## Iterate together
 
@@ -47,13 +62,17 @@ Use separate browser profiles or different browsers for more players.
 ## If a player can't load the game
 
 Open the exact **Game URL** directly on that device. Everyone gets the same URL,
-and `localhost` always points to the device opening it. For phones or remote
-players, use a reachable HTTPS address such as a development tunnel or hosted
-preview. Keep secrets out of the URL.
+and `localhost` always points to the device opening it. For phones or other
+computers on your Wi-Fi, use your machine’s `Network` IPv4 address starting with
+`192.` or `10.` (which Plot allows over plain HTTP for development games) with
+the server bound to all interfaces (`host: true`). For other LAN subnets (such
+as `172.16.x.x`) or remote players, use a reachable HTTPS address such as a
+development tunnel or hosted preview. Keep secrets out of the URL.
 
 If the page works directly but Plot gets stuck opening the game, check whether
-the browser blocked local network access or your host blocked framing. Try a
-reachable HTTPS preview and start a new session. If the app loads but never
+the browser prompted for or blocked local network access, blocked the HTTP
+iframe as mixed content, or your host blocked framing. Try a reachable HTTPS
+preview and start a new session. If the app loads but never
 connects, check the game console for startup errors and confirm the embedded
 app reaches `await Plot.ready()`. See
 [Plot’s local development guide](https://docs.plot.game/manual/local-development)
