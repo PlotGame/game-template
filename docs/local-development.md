@@ -24,10 +24,10 @@ interface (`0.0.0.0`) so phones and other devices on your network can join.
 
 1. Open [plot.game/dev](https://plot.game/dev) in a regular browser window.
 2. Paste your server’s `Network` LAN URL (for example
-   `http://192.168.1.20:5173/` or `http://10.0.0.20:5173/`) into **Game URL** so
-   phones and other computers on the same Wi-Fi can join too, or use
-   `http://localhost:5173/` if you are only testing on one computer. You can
-   skip the other fields.
+   `http://192.168.1.20:5173/`) or an HTTPS tunnel URL into **Game URL** so
+   phones and other computers can join too, or use `http://localhost:5173/` if
+   you are only testing on one computer. `plot.game/dev` accepts any valid HTTP
+   or HTTPS URL. You can skip the other fields.
 3. Choose **Open Party** and **Start a party**. A guest profile works.
 4. For a second player, choose **Copy invite link** and open it on a phone on
    the same network or in an Incognito window on the same computer. Join as a
@@ -62,18 +62,22 @@ for the supported parameter names, accepted values, defaults, and examples.
 ## If a player can't load the game
 
 Open the exact **Game URL** directly on that device. Everyone gets the same URL,
-and `localhost` always points to the device opening it. For phones or other
-computers on your Wi-Fi, use your machine’s `Network` IPv4 address starting with
-`192.` or `10.` (which Plot allows over plain HTTP for development games) with
-the server bound to all interfaces (`host: true`). For other LAN subnets (such
-as `172.16.x.x`) or remote players, use a reachable HTTPS address such as a
-development tunnel or hosted preview. Keep secrets out of the URL.
+and `localhost` always points to the device opening it. `plot.game/dev` accepts
+any valid HTTP or HTTPS URL: for phones or other computers on your Wi-Fi, use
+your machine’s `Network` LAN address with the server bound to all interfaces
+(`host: true`), or use an HTTPS address such as a development tunnel or hosted
+preview (which also works for remote players). Keep secrets out of the URL.
 
 If the page works directly but Plot gets stuck opening the game, check whether
 the browser prompted for or blocked local network access, blocked the HTTP
-iframe as mixed content, or your host blocked framing. Try a reachable HTTPS
-preview and start a new session. If the app loads but never
-connects, check the game console for startup errors and confirm the embedded
-app reaches `await Plot.ready()`. See
-[Plot’s local development guide](https://docs.plot.game/manual/local-development)
-for framing, connection and recovery checks.
+iframe as mixed content, or your host blocked framing. Chrome, Edge, and Brave
+allow local-network HTTP dev games once you approve Local Network Access,
+while Firefox and Safari block non-loopback HTTP iframes inside
+`https://plot.game` as mixed content. On Firefox you can temporarily disable
+mixed-content protection for the tab, or you can use an optional HTTPS tunnel
+(such as a Cloudflare Quick Tunnel) so every browser and phone works without
+certificate setup. See
+[Plot’s local development guide](https://docs.plot.game/manual/local-development#fixing-mixed-content-blocks-on-lan-http-urls)
+for browser workarounds, Cloudflare Quick Tunnel setup, and framing, connection,
+and recovery checks. If the app loads but never connects, check the game console
+for startup errors and confirm the embedded app reaches `await Plot.ready()`.

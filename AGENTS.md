@@ -41,12 +41,19 @@ phones and other computers on the same network can load the game when they join
 the Plot party.
 
 To make playtesting effortless, run the dev server, find this machine’s local
-LAN IPv4 address (preferring a `192.` or `10.` address over `localhost`, since
-`plot.game/dev` allows plain HTTP for those LAN ranges and every device in the
-party loads the same URL), and give the creator a prefilled
+LAN IP address (preferring a LAN IP or HTTPS tunnel URL over `localhost`, since
+`plot.game/dev` accepts any valid HTTP or HTTPS URL and every device in the
+party loads the same address), and give the creator a prefilled
 `https://plot.game/dev?...` link with GET parameters set for the game’s URL,
 metadata and permissions so they can jump straight in and launch. Consult
 [Plot’s local development guide](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters)
 for the current GET parameter reference (do not duplicate it here), and follow
-[the agent guide](docs/agents/README.md). Report what you tested and any checks
-still outstanding.
+[the agent guide](docs/agents/README.md).
+
+Because `https://plot.game` runs over HTTPS, Firefox and Safari (including iOS)
+block plain HTTP LAN iframes as mixed content while Chrome, Edge and Brave
+allow them after approving Local Network Access. Let the creator know if they
+hit this—or ask preemptively when they plan to test on Firefox, Safari or
+phones—and offer to set up an optional HTTPS Cloudflare Quick Tunnel for them
+using [Plot’s local development guide](https://docs.plot.game/manual/local-development#fixing-mixed-content-blocks-on-lan-http-urls).
+Report what you tested and any checks still outstanding.

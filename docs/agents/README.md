@@ -26,6 +26,7 @@ refresh. See [Plot integration](../plot-integration.md) for the lifecycle.
 | What happens if the browser sleeps or loses its connection? | [Lifecycle and recovery](https://docs.plot.game/manual/lifecycle-and-recovery) |
 | How can the player recover from a failed action? | [Error handling](https://docs.plot.game/manual/error-handling) |
 | How do I prefill `plot.game/dev` for a playtest link? | [Local development](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters) |
+| Why did Firefox or Safari block my LAN dev URL, or how do I tunnel HTTPS? | [Mixed content & Cloudflare tunnel](https://docs.plot.game/manual/local-development#fixing-mixed-content-blocks-on-lan-http-urls) |
 
 Use the [SDK reference](https://docs.plot.game/reference/) for exact behavior.
 If the network is unavailable, inspect the installed public types and flag any
@@ -44,15 +45,15 @@ as possible from the creator:
    creator test real multi-device multiplayer by inviting phones or other
    computers on the same Wi-Fi directly into the party. Preserve LAN binding if
    you replace Vite with another dev server.
-2. **Use this machine’s LAN IP instead of `localhost`.** Start the dev server
-   and read its `Network` IPv4 address (or inspect the machine’s local network
-   interfaces). `plot.game/dev` accepts plain HTTP for `localhost` and IPv4
-   addresses starting with `192.` or `10.`. Always prefer a reachable `192.` or
-   `10.` LAN URL (for example `http://192.168.1.20:5173/`) over `localhost` so
-   other devices on the LAN can load the game immediately. Fall back to
-   `http://localhost:5173/` only when no `192.` or `10.` LAN IP is available (or
-   recommend an HTTPS tunnel for other subnets such as `172.16.x.x` or remote
-   testers). Keep secrets out of the URL.
+2. **Use this machine’s LAN IP (or an HTTPS tunnel URL) instead of
+   `localhost`.** Start the dev server and read its `Network` IP address (or
+   inspect the machine’s local network interfaces). `plot.game/dev` accepts any
+   valid HTTP or HTTPS URL (localhost, any LAN IP or hostname, HTTPS tunnels, or
+   hosted previews). Always prefer a reachable LAN URL (for example
+   `http://192.168.1.20:5173/`) or HTTPS tunnel over `localhost` so other
+   devices can load the game immediately. Fall back to `http://localhost:5173/`
+   only when testing strictly on one computer or when no LAN IP is available.
+   Keep secrets out of the URL.
 3. **Give the creator a prefilled `plot.game/dev` link.** The
    [Plot dev page](https://plot.game/dev) accepts GET query parameters for all
    workbench fields (launch URL, catalog metadata, artwork and permissions) and
@@ -65,9 +66,31 @@ Build a URL-encoded `https://plot.game/dev?...` link using the detected LAN IP
 and the game’s details, hand that clickable link to the creator while the dev
 server is running, and walk them through opening it, starting a party (joining
 from a phone on the same Wi-Fi or an Incognito window), and clicking **Start
-development game**. Note that phones or other computers on the LAN may prompt
-for local-network access, and if a browser blocks an HTTP iframe as mixed
-content, use an HTTPS tunnel or hosted preview instead.
+development game**.
+
+### Handling mixed-content blocks (Firefox, Safari, iOS)
+
+Plain HTTP LAN URLs work out of the box in **Chrome, Edge, and Brave** (after
+approving Local Network Access), whereas **Firefox and Safari (including iOS)**
+block non-loopback HTTP iframes inside `https://plot.game` as mixed content.
+
+- When handing over a LAN HTTP link, briefly mention that Chromium browsers work
+  directly on Wi-Fi, or ask preemptively whether they want to test on Firefox,
+  Safari, iOS, or remotely.
+- If they run into mixed-content blocking (or say yes preemptively), explain
+  their options:
+  1. Open Plot in **Chrome, Edge, or Brave** on the LAN devices.
+  2. Temporarily disable mixed-content protection for the current tab in desktop
+     **Firefox** (lock/shield icon in the address bar → connection details →
+     disable protection for this page, then reload).
+  3. **Optional Cloudflare Quick Tunnel (HTTPS):** Offer to set this up for them
+     automatically. If they say yes, follow
+     [Plot’s Cloudflare Quick Tunnel guide](https://docs.plot.game/manual/local-development#using-a-cloudflare-quick-tunnel-optional)
+     to check/install `cloudflared`, allow `.trycloudflare.com` in the dev
+     server config, start the tunnel, and hand them an updated prefilled
+     `https://plot.game/dev?...` link using the `https://*.trycloudflare.com`
+     URL. Keep the setup optional—only start a public tunnel after the creator
+     confirms, and remind them to stop it when done.
 
 During playtesting, check the interaction from each player’s point of view,
 refresh one window and try a late join. Check that devices agree on shared
