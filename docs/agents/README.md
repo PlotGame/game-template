@@ -17,12 +17,13 @@ refresh. See [Plot integration](../plot-integration.md) for the lifecycle.
 
 ## Look up the feature you need
 
-| Design question | Official guide |
+| Design question | Guide |
 | --- | --- |
 | Who’s here and which screen is mine? | [Party and players](https://docs.plot.game/manual/party-and-players) |
 | Who can change this fact and who can read it? | [Game State and Player Data](https://docs.plot.game/manual/synced-objects) |
 | Does this action need to reach other players immediately? | [Realtime channels](https://docs.plot.game/manual/realtime-channels) |
 | Do devices need to agree on when something happens? | [Synchronized time](https://docs.plot.game/manual/synchronized-time) |
+| How do I play a sound reliably or start music together? | [Game audio](../plot-integration.md#play-game-audio) |
 | What happens if the browser sleeps or loses its connection? | [Lifecycle and recovery](https://docs.plot.game/manual/lifecycle-and-recovery) |
 | How can the player recover from a failed action? | [Error handling](https://docs.plot.game/manual/error-handling) |
 | How do I prefill `plot.game/dev` for a playtest link? | [Local development](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters) |
@@ -96,6 +97,10 @@ During playtesting, check the interaction from each player’s point of view,
 refresh one window and try a late join. Check that devices agree on shared
 progress and each person sees the intended view. A standalone preview can check
 layout, but only a Plot session tests the SDK.
+
+If the game uses sound, try the first tap after a fresh load and switch away
+and back on a phone. For shared music, check that a late joiner hears the
+current part of the track.
 
 Leave a short record of the game-specific rules, ownership decisions and
 playtest steps in [docs](../README.md) so the next person or agent can continue.

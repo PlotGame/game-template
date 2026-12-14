@@ -44,6 +44,23 @@ Ask what a player joining now would need to see.
 - If timing matters, share a deadline and calculate the remaining time on each
   device using Plot's synchronized clock.
 
+## Play game audio
+
+Use `Plot.toolkit.audio()` for effects and music. Browsers can block playback
+until a player interacts with the game or interrupt it during an app switch.
+The SDK remembers playback requests and retries them when possible. The
+browser may still require another tap.
+
+- For a local effect or background music, call `sound.play()`. The clip starts
+  from the beginning when the browser allows it.
+- For a shared cue, have the host save a start time from `Plot.time.now()` in
+  Game State. Each player calls `sound.play({ atMs })` with that same timestamp.
+  Late joiners catch up to the current position.
+
+See [Game audio](https://docs.plot.game/toolkit/audio) for examples. Projects
+using an SDK older than 0.4.0 need to [upgrade](#install-or-change-the-stack)
+to use this API.
+
 ## Install or change the stack
 
 `npm ci` installs the pinned SDK with this starter. To add it elsewhere or

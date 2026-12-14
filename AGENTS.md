@@ -26,6 +26,9 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
 - Register the listeners you need, then `await Plot.ready()` before normal
   play. Rebuild from current state after reload or recovery. Keep standalone
   preview useful without a Plot session.
+- Use [`Plot.toolkit.audio()`](docs/plot-integration.md#play-game-audio) for
+  reliable browser playback, even for a sound only one player hears. Use the
+  same object with a shared start time when players should hear it together.
 - Keep secrets out of source, browser bundles, launch URLs and synchronized data.
 - Document the creator’s decisions and update commands and paths here when the
   stack changes. Avoid imposing unrequested design constraints on future work.
