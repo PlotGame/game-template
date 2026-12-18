@@ -5,7 +5,7 @@ that Plot can open. You can [test locally](local-development.md) before doing ei
 
 ## Check the production build
 
-Use Node.js 22.12 or newer with npm. From a fresh checkout, run these commands
+Use Node.js 24 with npm, as set in [`.nvmrc`](../.nvmrc). From a fresh checkout, run these commands
 in the repository root.
 
 ```sh
@@ -15,10 +15,16 @@ npm run preview
 ```
 
 The build checks types and writes static files to `dist/`. To check types alone,
-run `npm run typecheck`. Open the preview URL Vite prints, then test that same
-URL in [Plot’s dev page](https://plot.game/dev). Run the build again after edits.
+run `npm run typecheck`. Opening the preview URL directly should show **Play on Plot**.
+Only a successful SDK connection from `https://plot.game` should enable play.
+Test that same URL in [Plot’s dev page](https://plot.game/dev). Run the build
+again after edits. Use `npm run dev` for standalone development.
 
 ## Push to your repository
+
+For Cloudflare, first choose a unique Worker name in [`wrangler.jsonc`](../wrangler.jsonc).
+Replace the placeholder `plot-game-template`. Check [the release settings](#cloudflare-workers-builds)
+before pushing because a connected production branch publishes automatically.
 
 If you used **Use this template** and cloned your new repository, `origin`
 should already point to it. Check with `git remote -v`.
@@ -41,6 +47,23 @@ git commit -m "Build the first playable version"
 git push -u origin main
 ```
 
+## Cloudflare Workers Builds
+
+The starter includes a static Worker serving `dist/` with SPA navigation fallback.
+Run `npm run deploy:check` for a build and Wrangler dry run without publishing.
+Use `npm run preview:cloudflare` to check the response headers at
+`http://127.0.0.1:8788/`. Leave `NODE_ENV` unset. The build rejects development
+mode so local previews cannot become the deployed game.
+
+1. Create a Worker with the same name as in `wrangler.jsonc`. Connect its Git
+   repository under [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
+2. Use the repository root, production branch `main`, build command
+   `npm run build` and deploy command `npx wrangler deploy`. Install dev
+   dependencies during the build. Keep the Worker name and lockfile in Git.
+3. Assign the game's HTTPS custom domain to the Worker. Check that a push
+   to `main` publishes the expected commit. Reserve `npm run deploy` for
+   intentional manual releases.
+
 ## Serve the game over HTTPS
 
 Use a static host of your choice. Connect your repository and set the build
@@ -49,8 +72,11 @@ Alternatively, upload the contents of `dist/` to your web host.
 
 - Serve the entry page and assets on an HTTPS origin separate from Plot.
   If you use a subdirectory, check the entry URL and asset paths there.
-- Allow [Plot to embed the game](https://docs.plot.game/manual/local-development#allow-plot-to-frame-the-game).
-  Check the deployed page inside Plot as well as in a separate tab.
+- Serve `Content-Security-Policy: frame-ancestors https://plot.game` on all
+  HTML responses. [The header file](../public/_headers) ships in `dist/`.
+  Configure the equivalent HTTP header if your host ignores this file.
+  Vite preview does not apply it. Verify the deployed game in Plot, in a
+  separate tab and in an unrelated iframe. Only Plot should be able to play.
 - Treat browser code and build-time client variables as public. Keep the
   [SDK license notice](https://docs.plot.game/manual/license) in the output,
   including when switching bundlers.

@@ -1,6 +1,7 @@
 import Plot, { type PartyPlayer } from '@plot.game/sdk'
 
 export type Session =
+  | { status: 'launch-required' }
   | { status: 'standalone' }
   | { status: 'connecting' }
   | { status: 'connected'; playerCount: number; self: PartyPlayer }
@@ -10,7 +11,7 @@ export type Session =
 // This example owns the page lifetime. Any renderer can supply the show function.
 export async function startPlot(show: (session: Session) => void) {
   if (window.parent === window) {
-    show({ status: 'standalone' })
+    show({ status: import.meta.env.DEV ? 'standalone' : 'launch-required' })
     return
   }
 
@@ -36,7 +37,7 @@ export async function startPlot(show: (session: Session) => void) {
   const stopParty = Plot.party.subscribe(refresh)
 
   try {
-    await Plot.ready()
+    await Plot.ready(import.meta.env.PROD ? { parentOrigin: 'https://plot.game' } : undefined)
   } catch (error) {
     stopLifecycle()
     stopParty()

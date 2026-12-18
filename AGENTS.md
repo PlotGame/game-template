@@ -1,5 +1,11 @@
 # Building a Plot game
 
+For first-party Plot work, read and follow `../Plot.SharedPrivateDocs/AGENTS.md`,
+`../Plot.SharedPrivateDocs/docs/Principles.md`, `../Plot.SharedPrivateDocs/docs/Games.md`
+and `../Plot.SharedPrivateDocs/docs/Deployment.md`.
+If the sibling path is missing, look for the attached Plot.SharedPrivateDocs folder.
+Report unavailable guidance or unresolved conflicts. External creators can use this starter without the private checkout.
+
 Start with the creator’s idea. This template defines no genre, visual style,
 player count, roles, pacing or game loop. The text, layout, CSS and player
 count are disposable diagnostics. Replace them when building the game.
@@ -27,7 +33,7 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
   Key slots by `playerId` and render the latest `icon` and `color` together.
 - Register the listeners you need, then `await Plot.ready()` before normal
   play. Rebuild from current state after reload or recovery. Keep standalone
-  preview useful without a Plot session.
+  preview in development only. Preserve the [production launch checks](docs/building-and-deployment.md#check-the-production-build).
 - Read [Plot preferences](https://docs.plot.game/manual/game-storage#use-the-players-preferences)
   for volume and, if the game supports both modes, theme. Write only the field
   the player deliberately changes.
@@ -42,6 +48,11 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
   stack changes. Avoid imposing unrequested design constraints on future work.
 
 ## Verify changes
+
+For new first-party games, choose a unique Worker name in [wrangler.jsonc](wrangler.jsonc),
+keep the production launch checks, and document the assigned domain and
+[Workers Builds settings](docs/building-and-deployment.md#cloudflare-workers-builds).
+Run `npm run deploy:check` before handoff. A push to a connected `main` deploys the game.
 
 In this starter, run `npm ci` on a fresh checkout, `npm run dev` for live edits
 and `npm run build` for type checking and bundling.

@@ -13,11 +13,13 @@ and errors. Check the installed package's types when implementing a feature.
 Start with [`src/plot.ts`](../src/plot.ts) for the connection and
 [`src/App.tsx`](../src/App.tsx) for the replaceable UI.
 
-1. **Open the page.** A direct visit gives you a standalone preview. Launch
-   through [Plot's dev page](https://plot.game/dev) for a real session.
+1. **Open the page.** A direct visit to the dev server gives you a standalone
+   preview. The production build shows a link to Plot. Launch through
+   [Plot's dev page](https://plot.game/dev) for a real session.
 2. **Prepare to participate.** Register lifecycle listeners and any state or
    message listeners your game needs. Then run `await Plot.ready()` once per
-   page load. If startup fails, give the player a useful next step.
+   page load. Production builds pin `parentOrigin` to `https://plot.game`.
+   If startup fails, keep play disabled and give the player a useful next step.
 3. **Start from current state.** The first connected callback runs just before
    readiness resolves. The party, synchronized state, clock, preferences and
    private game save are available together. Build the view from that snapshot

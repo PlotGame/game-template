@@ -91,8 +91,9 @@ block non-loopback HTTP iframes inside `https://plot.game` as mixed content.
   3. **Optional Cloudflare Quick Tunnel (HTTPS):** Offer to set this up for them
      automatically. If they say yes, follow
      [Plot’s Cloudflare Quick Tunnel guide](https://docs.plot.game/manual/local-development#using-a-cloudflare-quick-tunnel-optional)
-     to check/install `cloudflared`, allow `.trycloudflare.com` in the dev
-     server config, start the tunnel, and hand them an updated prefilled
+     to check/install `cloudflared`, start the tunnel and
+     [allow only its assigned hostname](../local-development.md#use-a-temporary-https-tunnel).
+     Hand them an updated prefilled
      `https://plot.game/dev?...` link using the `https://*.trycloudflare.com`
      URL. Keep the setup optional—only start a public tunnel after the creator
      confirms, and remind them to stop it when done.

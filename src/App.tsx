@@ -6,6 +6,7 @@ export function App({ session }: { session: Session }) {
     <main>
       <h1>Plot Game Template</h1>
       <div role="status">
+        {session.status === 'launch-required' && <a href="https://plot.game/">Play on Plot</a>}
         {session.status === 'standalone' && (
           <>
             <p>Standalone preview</p>

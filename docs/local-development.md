@@ -67,6 +67,24 @@ for the supported parameter names, accepted values, defaults, and examples.
 - To check the production build, run `npm run build` then `npm run preview`.
   Launch a new session with the preview URL. Rebuild after edits.
 
+## Use a temporary HTTPS tunnel
+
+For remote devices or browsers blocking a LAN iframe, run
+`cloudflared tunnel --url http://127.0.0.1:5173` in a second terminal.
+Keep the tunnel running. Restart Vite in PowerShell with the exact hostname
+Cloudflare printed, replacing the example below.
+
+```powershell
+$env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS = 'your-tunnel.trycloudflare.com'
+npm run dev -- --host 127.0.0.1
+```
+
+Paste the full HTTPS address into **Game URL** on [plot.game/dev](https://plot.game/dev).
+The tunnel changes the game URL. Plot remains the parent. Anyone with the
+temporary address can reach the dev server. Stop both processes when done
+and clear the temporary variable with `Remove-Item Env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS`.
+See [Vite’s host rules](https://vite.dev/config/server-options.html#server-allowedhosts).
+
 ## If a player can't load the game
 
 Open the exact **Game URL** directly on that device. Everyone gets the same URL,
