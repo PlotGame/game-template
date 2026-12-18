@@ -28,13 +28,16 @@ interface (`0.0.0.0`) so phones and other devices on your network can join.
    phones and other computers can join too, or use `http://localhost:5173/` if
    you are only testing on one computer. `plot.game/dev` accepts any valid HTTP
    or HTTPS URL. You can skip the other fields.
-3. Choose **Open Party** and **Start a party**. A guest profile works.
+3. Choose **Open Party** → **Start a party**. If **Who’s playing?** appears,
+   accept or edit the suggested guest profile and choose **Start party**.
+   Saved profiles skip this step.
 4. For a second player, choose **Copy invite link** and open it on a phone on
-   the same network or in an Incognito window on the same computer. Join as a
-   different guest. Only the host needs to fill out the development page.
+   the same network or in an Incognito window on the same computer. Choose
+   **Join party** if prompted. Only the host needs to fill out the development page.
 5. Close the party panel in the host window and choose **Start development game**.
    Both copies of the starter should show **Connected to Plot · 2 players**.
-   You can also start alone and watch the count change when someone joins.
+   Each screen shows its own player's name and portrait. You can also start
+   alone and watch the count change when someone joins.
 
 Additional [Chrome Incognito windows share a session](https://support.google.com/chrome/answer/95464).
 Use phones, separate browser profiles, or different browsers for more players.
@@ -49,6 +52,11 @@ for the supported parameter names, accepted values, defaults, and examples.
 
 ## Iterate together
 
+- Change one player's name, icon or color in Plot. Their portrait and name
+  should update without a reload.
+- If you add [preferences or game storage](https://docs.plot.game/manual/game-storage#when-changes-are-saved),
+  check that one player's choices stay private. Development launches use
+  temporary data separate from the published game.
 - Edit and save a file with both windows visible. Vite updates the embedded
   game in each window. Refresh if an edit needs a full restart.
 - Refresh the guest window and check that it reconnects. Once your game has

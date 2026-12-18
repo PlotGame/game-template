@@ -25,6 +25,19 @@ export function App({ session }: { session: Session }) {
         )}
         {session.status === 'failed' && <p>Couldn’t connect. Return to Plot and relaunch the game.</p>}
       </div>
+      {session.status === 'connected' && (
+        <p className="profile">
+          <img
+            alt=""
+            width="36"
+            height="36"
+            crossOrigin="anonymous"
+            src={`https://plot.game/player-icons/v1/${session.self.icon}.svg`}
+            style={{ backgroundColor: session.self.color }}
+          />
+          <bdi>{session.self.displayName}</bdi>
+        </p>
+      )}
     </main>
   )
 }

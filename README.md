@@ -4,7 +4,7 @@ Got an idea for a game friends can play together from their phones or computers?
 
 This template gives you a live, connected Plot game out of the box. Vibe code a playable prototype with an AI coding agent in minutes, or clone it locally and start building immediately.
 
-- 🔗 **Instant multiplayer with a link.** Share a link and friends jump in from their browser, completely free. No downloads, no app store, and no guest accounts.
+- 🔗 **Instant multiplayer with a link.** Share a link and friends can play as guests right in their browser. No download or email sign-in needed.
 - ⚡ **Skip the multiplayer backend.** The Plot SDK gives you parties, player identities, shared state, per-player data, realtime messaging, and a synchronized clock. Reconnects and late joins work automatically. You just build the game.
 - 📱 **Every screen can be different.** Everyone plays on their own device, so you can give each player their own view, private info, or controls while keeping the whole group in sync.
 - 🚀 **Go from zero to live playtest in minutes.** Point [plot.game/dev](https://plot.game/dev) at your local dev server and test real multiplayer with hot reload. No servers to spin up and no deploy required.
@@ -46,7 +46,7 @@ Open [localhost:5173](http://localhost:5173/) to check out the standalone previe
 You don't need to deploy anything or grab a friend just to see Plot in action. You can run a live two-player session in about a minute:
 
 1. Keep your dev server running, open [plot.game/dev](https://plot.game/dev), and paste your `Network` LAN URL (e.g. `http://192.168.x.x:5173`, so phones on your Wi-Fi can join too) or `http://localhost:5173` into **Game URL**.
-2. Select **Open Party** → **Start a party**. Copy the invite link and open it on your phone or in an Incognito window to join as a second guest.
+2. Select **Open Party** → **Start a party**. If **Who’s playing?** appears, confirm your guest profile with **Start party**. Copy the invite link and open it on your phone or in an Incognito window. Select **Join party** if prompted.
 3. Close the party panel in the host window and select **Start development game**. Both screens should show **Connected to Plot · 2 players**.
 4. Edit [`src/App.tsx`](src/App.tsx) and save. Watch both screens update live inside Plot.
 

@@ -19,30 +19,82 @@ Start with [`src/plot.ts`](../src/plot.ts) for the connection and
    message listeners your game needs. Then run `await Plot.ready()` once per
    page load. If startup fails, give the player a useful next step.
 3. **Start from current state.** The first connected callback runs just before
-   readiness resolves. The party, synchronized state and clock are available
-   together. Build the view from that snapshot so late joiners see the current
-   game. Use focused subscriptions for ordinary updates during play.
+   readiness resolves. The party, synchronized state, clock, preferences and
+   private game save are available together. Build the view from that snapshot
+   so late joiners see the current game. Use focused subscriptions for
+   ordinary updates to the party and shared state.
 4. **Recover.** Pause actions that need Plot during a disconnect. The SDK
    reconnects automatically. On reconnection, rebuild from current state before
    processing retained messages. Avoid applying the same action twice.
 5. **Reload or end.** A refresh runs startup again. Resume any host logic from
-   synchronized state. When the host ends the session, its state expires.
+   synchronized state. When the host ends the session, its shared state
+   expires. Preferences and private game saves carry over to future sessions.
 
 See [Lifecycle and recovery](https://docs.plot.game/manual/lifecycle-and-recovery)
 for callback ordering and [Error handling](https://docs.plot.game/manual/error-handling)
 for retry guidance.
+
+## Show a player's portrait
+
+[`src/plot.ts`](../src/plot.ts) reads `self` from each party snapshot.
+[`src/App.tsx`](../src/App.tsx) displays the filled SVG for `self.icon` on
+`self.color`. The name stays visible even if the image fails to load.
+For a roster, key each entry by `playerId` and refresh the name, icon and
+color together. See [Player icons](https://docs.plot.game/manual/player-icons)
+for both SVG styles, tinted outlines and canvas examples.
 
 ## Decide what to synchronize
 
 Ask what a player joining now would need to see.
 
 - Check party membership for player identities, host status and live presence.
-- Put shared facts in Game State. Only the host writes them. Each player can
-  write their own Player Data. Everyone can read both, so keep secrets out.
+- Put shared facts in [Game State](https://docs.plot.game/manual/synced-objects).
+  Only the host writes them. Each player can write their own Player Data.
+  Everyone can read both, so keep secrets out.
 - Use realtime channels for short-lived events or frequent samples. Keep
   screen-only details local.
 - If timing matters, share a deadline and calculate the remaining time on each
   device using Plot's synchronized clock.
+
+## Respect the player's preferences
+
+After `await Plot.ready()`, read the player's [global preferences](https://docs.plot.game/manual/game-storage#use-the-players-preferences)
+with `Plot.preferences.get()`. The starter uses `prefersDark` to choose between
+its light and dark schemes. A game with a single visual style can keep it
+and omit the theme control.
+
+Plot audio already applies the player's volume. For a custom audio engine,
+scale the master output by `volume / 100` once.
+
+Save only the field the player changed, directly from the control. Use
+`Plot.preferences.set({ prefersDark })` for a theme choice or
+`Plot.preferences.set({ volume })` for a whole number from 0 to 100. A mute
+switch can save 0 and 100. Preserve intermediate values until the player acts.
+These choices follow the player across games.
+
+## Remember progress for this game
+
+Use [`Plot.gameStorage`](https://docs.plot.game/manual/game-storage) for a
+player's private settings and progress in your game. For example, show a
+tutorial on the first visit and remember when the player finishes it.
+
+```ts
+import Plot from '@plot.game/sdk'
+
+// Call these functions after the starter's existing Plot.ready() completes.
+export function shouldShowTutorial() {
+  return Plot.gameStorage.get().tutorialSeen !== true
+}
+
+export function finishTutorial() {
+  Plot.gameStorage.update(save => ({ ...save, tutorialSeen: true }))
+}
+```
+
+Call `finishTutorial()` when the player completes the tutorial. The spread
+keeps other saved fields. `Plot.gameStorage.set(value)` replaces the whole object.
+Reads reflect edits immediately, and Plot saves in the background. A save
+can outlive a game update, so [handle older formats](https://docs.plot.game/manual/game-storage#keep-older-saves-working).
 
 ## Play game audio
 

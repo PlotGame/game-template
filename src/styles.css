@@ -18,6 +18,19 @@ h1 {
   letter-spacing: -0.025em;
 }
 
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  overflow-wrap: anywhere;
+}
+
+.profile img {
+  flex: none;
+  padding: 0.25rem;
+  border-radius: 50%;
+}
+
 code {
   overflow-wrap: anywhere;
   user-select: all;

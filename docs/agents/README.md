@@ -1,7 +1,8 @@
 # From a game idea to a first playtest
 
 Use this guide with [AGENTS.md](../../AGENTS.md). The creator’s brief determines
-the experience. The starter only demonstrates how to connect.
+the experience. The starter shows how to connect, display a live profile
+and apply the player's theme.
 
 ## Find the first playable interaction
 
@@ -20,10 +21,13 @@ refresh. See [Plot integration](../plot-integration.md) for the lifecycle.
 | Design question | Guide |
 | --- | --- |
 | Who’s here and which screen is mine? | [Party and players](https://docs.plot.game/manual/party-and-players) |
+| How do I draw a player’s icon or tint an outline? | [Player icons](https://docs.plot.game/manual/player-icons) |
 | Who can change this fact and who can read it? | [Game State and Player Data](https://docs.plot.game/manual/synced-objects) |
 | Does this action need to reach other players immediately? | [Realtime channels](https://docs.plot.game/manual/realtime-channels) |
 | Do devices need to agree on when something happens? | [Synchronized time](https://docs.plot.game/manual/synchronized-time) |
 | How do I play a sound reliably or start music together? | [Game audio](../plot-integration.md#play-game-audio) |
+| How do I apply the player's theme and volume? | [Plot preferences](https://docs.plot.game/manual/game-storage#use-the-players-preferences) |
+| How can I remember a tutorial, high score or game-specific setting? | [Game storage](https://docs.plot.game/manual/game-storage) and [the tutorial example](../plot-integration.md#remember-progress-for-this-game) |
 | What happens if the browser sleeps or loses its connection? | [Lifecycle and recovery](https://docs.plot.game/manual/lifecycle-and-recovery) |
 | How can the player recover from a failed action? | [Error handling](https://docs.plot.game/manual/error-handling) |
 | How do I prefill `plot.game/dev` for a playtest link? | [Local development](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters) |

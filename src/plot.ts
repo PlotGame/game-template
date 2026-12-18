@@ -1,9 +1,9 @@
-import Plot from '@plot.game/sdk'
+import Plot, { type PartyPlayer } from '@plot.game/sdk'
 
 export type Session =
   | { status: 'standalone' }
   | { status: 'connecting' }
-  | { status: 'connected'; playerCount: number }
+  | { status: 'connected'; playerCount: number; self: PartyPlayer }
   | { status: 'disconnected' }
   | { status: 'failed' }
 
@@ -26,9 +26,9 @@ export async function startPlot(show: (session: Session) => void) {
     }
 
     // Read the current snapshot on join, ordinary changes and recovery.
-    const { players } = Plot.party.get()
+    const { players, self } = Plot.party.get()
     const playerCount = players.filter((player) => player.state === 'connected').length
-    show({ status: 'connected', playerCount })
+    show({ status: 'connected', playerCount, self })
   }
 
   // Register listeners before signaling that this copy can participate.
@@ -45,6 +45,8 @@ export async function startPlot(show: (session: Session) => void) {
     return
   }
 
+  // Keep the browser's default in standalone mode. Plot supplies the account choice.
+  document.documentElement.style.colorScheme = Plot.preferences.get().prefersDark ? 'dark' : 'light'
   started = true
   refresh()
 }

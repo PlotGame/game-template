@@ -23,9 +23,17 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
 ## Preserve the integration
 
 - Let Plot manage parties and identity. Use the public SDK for Plot services.
+- For avatars or map markers, see [Player icons](https://docs.plot.game/manual/player-icons).
+  Key slots by `playerId` and render the latest `icon` and `color` together.
 - Register the listeners you need, then `await Plot.ready()` before normal
   play. Rebuild from current state after reload or recovery. Keep standalone
   preview useful without a Plot session.
+- Read [Plot preferences](https://docs.plot.game/manual/game-storage#use-the-players-preferences)
+  for volume and, if the game supports both modes, theme. Write only the field
+  the player deliberately changes.
+- Use [`Plot.gameStorage`](https://docs.plot.game/manual/game-storage) for
+  private progress or settings specific to this game. Keep shared round data
+  in Game State or Player Data. See the [tutorial example](docs/plot-integration.md#remember-progress-for-this-game).
 - Use [`Plot.toolkit.audio()`](docs/plot-integration.md#play-game-audio) for
   reliable browser playback, even for a sound only one player hears. Use the
   same object with a shared start time when players should hear it together.
