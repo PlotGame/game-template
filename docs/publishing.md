@@ -7,7 +7,11 @@ about listing your game. A Git push, a hosted build and a session on
 Before you reach out, [test the deployed URL](local-development.md) in Plot with
 another player. Try a phone, a fresh browser session and a reload during play.
 
-A useful first email includes the following details.
+For a complete listing, follow the [game manifest guide](https://docs.plot.game/manual/game-manifest).
+It includes a prompt for your coding agent, a JSON example and artwork sizes.
+Send the JSON and the files it names together.
+
+If you're still working on the game, a useful first email includes the following details.
 
 - The game’s name and a few sentences about what players do together.
 - A working HTTPS link to the game and any instructions for trying it.
