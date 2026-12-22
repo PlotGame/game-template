@@ -20,6 +20,12 @@ Only a successful SDK connection from `https://plot.game` should enable play.
 Test that same URL in [Plot’s dev page](https://plot.game/dev). Run the build
 again after edits. Use `npm run dev` for standalone development.
 
+The SDK’s [`plotGame()` Vite plugin](../vite.config.ts) keeps the license notice
+and rejects development builds. Games are online by default. For a game that
+works solo, see [optional offline play](https://docs.plot.game/manual/offline-play)
+before enabling `plotGame({ offline: true })`. Bundle any assets you need offline,
+including player portraits if you keep the starter’s profile view.
+
 ## Push to your repository
 
 For Cloudflare, first choose a unique Worker name in [`wrangler.jsonc`](../wrangler.jsonc).
@@ -51,9 +57,11 @@ git push -u origin main
 
 The starter includes a static Worker serving `dist/` with SPA navigation fallback.
 Run `npm run deploy:check` for a build and Wrangler dry run without publishing.
-Use `npm run preview:cloudflare` to check the response headers at
-`http://127.0.0.1:8788/`. Leave `NODE_ENV` unset. The build rejects development
-mode so local previews cannot become the deployed game.
+Leave `NODE_ENV` unset. The plugin adds one-year immutable cache rules for
+fingerprinted assets to `dist/_headers`, preserving [your headers](../public/_headers).
+Run `npm run preview:cloudflare` and check `http://127.0.0.1:8788/` in your
+browser. The HTML should revalidate on every launch. Check that navigating
+to `/assets/missing.js` also returns revalidating HTML.
 
 1. Create a Worker with the same name as in `wrangler.jsonc`. Connect its Git
    repository under [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
@@ -70,10 +78,11 @@ Use a static host of your choice. Connect your repository and set the build
 command to `npm ci && npm run build` with `dist` as the publish directory.
 Alternatively, upload the contents of `dist/` to your web host.
 
-- Serve the entry page and assets on an HTTPS origin separate from Plot.
-  If you use a subdirectory, check the entry URL and asset paths there.
+- Serve the build at the root of its own HTTPS origin. This keeps asset URLs
+  working on nested routes. For a subdirectory, set Vite’s `base` to the
+  path prefix and adjust the host’s asset cache rules to match.
 - Serve `Content-Security-Policy: frame-ancestors https://plot.game` on all
-  HTML responses. [The header file](../public/_headers) ships in `dist/`.
+  HTML responses. Deploy the generated `dist/_headers` file.
   Configure the equivalent HTTP header if your host ignores this file.
   Vite preview does not apply it. Verify the deployed game in Plot, in a
   separate tab and in an unrelated iframe. Only Plot should be able to play.
