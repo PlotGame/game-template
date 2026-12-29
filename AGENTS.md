@@ -45,6 +45,8 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
   same object with a shared start time when players should hear it together.
 - Check the [SDK version and fallback guidance](docs/plot-integration.md#speech-to-text-and-ai-generation)
   before adding speech to text or LLM features. Keep the game playable when a player declines recording.
+  Check web search and public page access independently after Plot is ready.
+  Enable only what the request needs and keep both off for personal information.
 - Keep secrets out of source, browser bundles, launch URLs and synchronized data.
 - Document the creator’s decisions and update commands and paths here when the
   stack changes. Avoid imposing unrequested design constraints on future work.

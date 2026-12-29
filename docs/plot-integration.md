@@ -117,21 +117,37 @@ to use this API.
 
 ## Speech to text and AI generation
 
-This starter includes `Plot.speech`, `Plot.llm` and `Plot.schema` with SDK
-0.7.0. Projects using an older SDK need to [upgrade](#install-or-change-the-stack)
-to use these APIs. See the guides for
+This starter pins SDK 0.7.1. SDK 0.7.0 introduced `Plot.speech`, `Plot.llm`
+and `Plot.schema`. [Upgrade](#install-or-change-the-stack) to 0.7.1 or later
+for web search and public page reads. See the guides for
 [Speech to text](https://docs.plot.game/manual/speech-to-text) and
 [AI generation with LLMs](https://docs.plot.game/manual/ai-generation).
 
-Plot must enable these services for your catalog game. Development launches
-can't use them. After readiness, check `Plot.speech.available` and
-`Plot.llm.available` independently. A request can still fail with
-`service-unavailable`. Players share the host's usage limits across games,
+Under the temporary testing policy, all games can request speech and AI
+in authorized online Plot sessions, including launches through
+[plot.game/dev](https://plot.game/dev). Availability depends on the deployed
+services. A standalone visit to Vite cannot use them. After readiness, check
+`Plot.speech.available` and `Plot.llm.available` independently. A request can
+still fail with `service-unavailable`. Players share the host's usage limits across games,
 so have the host generate shared content once. Offer typed input and keep
 a few prepared questions for offline play or a failed request. Start recording directly
 from a player gesture. Show finalized text so the player can edit it before
 submission. Share only the round data other players need. A disconnect can
 interrupt a request after a game function has already run.
+
+For text and structured requests, `Plot.llm.create()` leaves both web tools
+off by default. After `Plot.ready()`, check each feature you need.
+
+- To [search the web](https://docs.plot.game/manual/ai-generation#enable-web-search),
+  check `Plot.llm.webSearchAvailable` and pass `enableWebSearch: true`.
+- To [read a public page](https://docs.plot.game/manual/ai-generation#read-a-public-page),
+  check `Plot.llm.internetAccessAvailable` and pass `allowInternetAccess: true`.
+  Use this alone for a known URL. Enable both to let the model open search results.
+
+Keep web requests about public topics. Queries and URLs can reveal parts of
+the prompt, instructions and game function results. Keep private transcripts
+in separate requests with both options off. Treat web content as untrusted
+and verify sources independently before using facts to score a round.
 
 ## Install or change the stack
 

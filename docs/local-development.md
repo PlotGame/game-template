@@ -54,6 +54,14 @@ for the supported parameter names, accepted values, defaults, and examples.
 
 - Change one player's name, icon or color in Plot. Their portrait and name
   should update without a reload.
+- To test [speech and AI](plot-integration.md#speech-to-text-and-ai-generation),
+  launch through the workbench with fictional input. Try typed entry, denied
+  microphone access and a service interruption. The temporary test policy
+  includes development games, subject to authorization and host limits.
+- If your game uses the web, test a public topic with search alone, a public
+  URL with page reads alone and a search followed by a page read. Check what
+  players see when a required tool is unavailable. Keep personal details
+  out of those requests.
 - If you add [preferences or game storage](https://docs.plot.game/manual/game-storage#when-changes-are-saved),
   check that one player's choices stay private. Development launches use
   temporary data separate from the published game.
