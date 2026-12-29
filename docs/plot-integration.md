@@ -115,6 +115,24 @@ See [Game audio](https://docs.plot.game/toolkit/audio) for examples. Projects
 using an SDK older than 0.4.0 need to [upgrade](#install-or-change-the-stack)
 to use this API.
 
+## Speech to text and AI generation
+
+This starter includes `Plot.speech`, `Plot.llm` and `Plot.schema` with SDK
+0.7.0. Projects using an older SDK need to [upgrade](#install-or-change-the-stack)
+to use these APIs. See the guides for
+[Speech to text](https://docs.plot.game/manual/speech-to-text) and
+[AI generation with LLMs](https://docs.plot.game/manual/ai-generation).
+
+Plot must enable these services for your catalog game. Development launches
+can't use them. After readiness, check `Plot.speech.available` and
+`Plot.llm.available` independently. A request can still fail with
+`service-unavailable`. Players share the host's usage limits across games,
+so have the host generate shared content once. Offer typed input and keep
+a few prepared questions for offline play or a failed request. Start recording directly
+from a player gesture. Show finalized text so the player can edit it before
+submission. Share only the round data other players need. A disconnect can
+interrupt a request after a game function has already run.
+
 ## Install or change the stack
 
 `npm ci` installs the pinned SDK with this starter. To add it elsewhere or

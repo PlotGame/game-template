@@ -43,6 +43,8 @@ replace every starter file. Keep the game playable in Plot’s browser iframe.
 - Use [`Plot.toolkit.audio()`](docs/plot-integration.md#play-game-audio) for
   reliable browser playback, even for a sound only one player hears. Use the
   same object with a shared start time when players should hear it together.
+- Check the [SDK version and fallback guidance](docs/plot-integration.md#speech-to-text-and-ai-generation)
+  before adding speech to text or LLM features. Keep the game playable when a player declines recording.
 - Keep secrets out of source, browser bundles, launch URLs and synchronized data.
 - Document the creator’s decisions and update commands and paths here when the
   stack changes. Avoid imposing unrequested design constraints on future work.
