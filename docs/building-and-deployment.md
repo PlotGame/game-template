@@ -5,7 +5,8 @@ that Plot can open. You can [test locally](local-development.md) before doing ei
 
 ## Check the production build
 
-Use Node.js 24 with npm, as set in [`.nvmrc`](../.nvmrc). From a fresh checkout, run these commands
+Use Node.js 24 with npm, as set in [`.nvmrc`](../.nvmrc). The lockfile
+installs the public SDK from npm. From a fresh checkout, run these commands
 in the repository root.
 
 ```sh
@@ -14,15 +15,17 @@ npm run build
 npm run preview
 ```
 
-The build checks types and writes static files to `dist/`. To check types alone,
+The build checks types, runs the save resolver tests and writes static
+files to `dist/`. Use `npm test` to run just the examples. When you replace
+the example, point that command at your game's own tests. To check types alone,
 run `npm run typecheck`. Opening the preview URL directly should show **Play on Plot**.
 Only a successful SDK connection from `https://plot.game` should enable play.
 Test that same URL in [Plot’s dev page](https://plot.game/dev). Run the build
 again after edits. Use `npm run dev` for standalone development.
 
 The SDK’s [`plotGame()` Vite plugin](../vite.config.ts) keeps the license notice
-and rejects development builds. Games are online by default. For a game that
-works solo, see [optional offline play](https://docs.plot.game/manual/offline-play)
+and rejects development builds. A solo launch can run a local session
+inside Plot. To make the game files available without a network as well, see [optional offline play](https://docs.plot.game/manual/offline-play)
 before enabling `plotGame({ offline: true })`. Bundle any assets you need offline,
 including player portraits if you keep the starter’s profile view.
 

@@ -16,37 +16,45 @@ export async function startPlot(show: (session: Session) => void) {
   }
 
   show({ status: 'connecting' })
-  let started = false
 
+  let started = false
   function refresh() {
-    // Initial subscriptions can fire just before ready() resolves.
+    // State is readable during initial callbacks. Wait for the full launch before play.
     if (!started) return
     if (!Plot.connection.isConnected) {
       show({ status: 'disconnected' })
       return
     }
 
-    // Read the current snapshot on join, ordinary changes and recovery.
+    // A solo host can already be connected. Read the current roster when
+    // a friend joins the same run and after every recovery.
     const { players, self } = Plot.party.get()
     const playerCount = players.filter((player) => player.state === 'connected').length
     show({ status: 'connected', playerCount, self })
   }
 
   // Register listeners before signaling that this copy can participate.
-  const stopLifecycle = Plot.onLifecycleChange(refresh)
+  const stopConnection = Plot.connection.subscribe((_, info) => {
+    if (info.reason === 'ended') {
+      console.error('Plot session ended', info.error)
+      show({ status: 'failed' })
+      return
+    }
+    refresh()
+  })
   const stopParty = Plot.party.subscribe(refresh)
 
   try {
     await Plot.ready(import.meta.env.PROD ? { parentOrigin: 'https://plot.game' } : undefined)
   } catch (error) {
-    stopLifecycle()
+    stopConnection()
     stopParty()
     console.error('Plot startup failed', error)
     show({ status: 'failed' })
     return
   }
 
-  // Keep the browser's default in standalone mode. Plot supplies the account choice.
+  // Keep the browser's default in standalone mode. Plot supplies the player's choice.
   document.documentElement.style.colorScheme = Plot.preferences.get().prefersDark ? 'dark' : 'light'
   started = true
   refresh()

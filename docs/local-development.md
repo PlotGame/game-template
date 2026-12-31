@@ -1,117 +1,69 @@
 # Play your local build on Plot
 
-Run the game on your computer while Plot handles the party and multiplayer session.
-You can edit code and play together without deploying a build or publishing a listing.
-
 ## Start the game server
 
-From the repository root, run the following on a fresh checkout.
-
-```sh
-npm ci
-npm run dev
-```
-
-Keep the terminal open. Because [`vite.config.ts`](../vite.config.ts) sets
-`host: true`, Vite binds to all network interfaces and prints both a `Local`
-URL (usually [http://localhost:5173/](http://localhost:5173/)) and a `Network`
-LAN URL (such as `http://192.168.1.20:5173/`). Opening either directly gives
-you a standalone preview for UI work. The SDK needs a session launched through
-Plot to connect. If you replace Vite, keep your server bound to a LAN-accessible
-interface (`0.0.0.0`) so phones and other devices on your network can join.
+Use Node.js 24. On a fresh checkout run `npm ci`, then `npm run dev`.
+Keep the terminal open. [Vite](../vite.config.ts) listens on all interfaces
+for LAN playtests. Use a trusted network. Opening its URL directly shows
+the standalone preview.
 
 ## Launch through Plot
 
-1. Open [plot.game/dev](https://plot.game/dev) in a regular browser window.
-2. Paste your server’s `Network` LAN URL (for example
-   `http://192.168.1.20:5173/`) or an HTTPS tunnel URL into **Game URL** so
-   phones and other computers can join too, or use `http://localhost:5173/` if
-   you are only testing on one computer. `plot.game/dev` accepts any valid HTTP
-   or HTTPS URL. You can skip the other fields.
-3. Choose **Open Party** → **Start a party**. If **Who’s playing?** appears,
-   accept or edit the suggested guest profile and choose **Start party**.
-   Saved profiles skip this step.
-4. For a second player, choose **Copy invite link** and open it on a phone on
-   the same network or in an Incognito window on the same computer. Choose
-   **Join party** if prompted. Only the host needs to fill out the development page.
-5. Close the party panel in the host window and choose **Start development game**.
-   Both copies of the starter should show **Connected to Plot · 2 players**.
-   Each screen shows its own player's name and portrait. You can also start
-   alone and watch the count change when someone joins.
-
-Additional [Chrome Incognito windows share a session](https://support.google.com/chrome/answer/95464).
-Use phones, separate browser profiles, or different browsers for more players.
+Follow [the two-player walkthrough](../README.md#try-it-with-two-players)
+or [Plot's workbench guide](https://docs.plot.game/manual/local-development).
+Every device opens the same game URL. Use the `Network` address for devices
+on the same Wi-Fi. For two players on one computer, use a regular window
+and a private window. Additional private windows can share the same session.
+Use separate profiles or devices for more players.
 
 ### Prefill `plot.game/dev` with GET parameters
 
-You (or a coding agent or script) can prefill every field on `plot.game/dev`
-from a link using GET query parameters so you can jump straight to starting a
-party and clicking **Start development game**. See
-[Plot’s local development guide](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters)
-for the supported parameter names, accepted values, defaults, and examples.
+Use the [current parameter list and examples](https://docs.plot.game/manual/local-development#prefill-the-workbench-with-get-parameters)
+to make a clickable launch link. Only the host needs the workbench.
+Keep secrets out of URLs. To change the URL or permissions, leave the game
+and launch again.
 
 ## Iterate together
 
-- Change one player's name, icon or color in Plot. Their portrait and name
-  should update without a reload.
-- To test [speech and AI](plot-integration.md#speech-to-text-and-ai-generation),
-  launch through the workbench with fictional input. Try typed entry, denied
-  microphone access and a service interruption. The temporary test policy
-  includes development games, subject to authorization and host limits.
-- If your game uses the web, test a public topic with search alone, a public
-  URL with page reads alone and a search followed by a page read. Check what
-  players see when a required tool is unavailable. Keep personal details
-  out of those requests.
-- If you add [preferences or game storage](https://docs.plot.game/manual/game-storage#when-changes-are-saved),
-  check that one player's choices stay private. Development launches use
-  temporary data separate from the published game.
-- Edit and save a file with both windows visible. Vite updates the embedded
-  game in each window. Refresh if an edit needs a full restart.
-- Refresh the guest window and check that it reconnects. Once your game has
-  shared progress, verify it resumes correctly. Test leaving and rejoining
-  separately, then try joining after play has started.
-- To change the URL or permissions, end the current game in Plot, update the
-  form, and launch again. A running session keeps its original settings.
-- To check the production build, run `npm run build` then `npm run preview`.
-  Launch a new session with the preview URL. Rebuild after edits.
+- **Starter**. Edit [`src/App.tsx`](../src/App.tsx) and check both screens
+  update. Change a name, icon or color in Plot. Check the portrait and name.
+  Launch alone, invite a friend and verify the count goes from one to two.
+- **Game rules**. Refresh the guest mid-round. Try leaving and rejoining,
+  then join late. Confirm everyone sees the right state and a new arrival
+  doesn't restart the round. See [recovery](https://docs.plot.game/manual/lifecycle-and-recovery).
+- **Private progress**. [Workbench preferences and saves are temporary](https://docs.plot.game/manual/local-development).
+  Use a registered game for persistence checks. Play solo, save offline,
+  restore connectivity and invite a friend. Verify the shared round survives
+  and each player keeps their own save. Try competing edits on two devices
+  and relaunch after resolution.
+- **Optional services**. For [speech or AI](plot-integration.md#speech-to-text-and-ai-generation)
+  use fictional input. Try a denied microphone, typed input and an unavailable
+  service. Test web search and page reads separately if used.
+- **Production**. Run `npm run build` then `npm run preview`. Launch the
+  preview URL from Plot and [verify direct visits](building-and-deployment.md#check-the-production-build).
+  Rebuild after edits.
 
 ## Use a temporary HTTPS tunnel
 
-For remote devices or browsers blocking a LAN iframe, run
-`cloudflared tunnel --url http://127.0.0.1:5173` in a second terminal.
-Keep the tunnel running. Restart Vite in PowerShell with the exact hostname
-Cloudflare printed, replacing the example below.
+Anyone with the temporary address can reach the dev server. Get permission
+first. Follow [Plot's Quick Tunnel instructions](https://docs.plot.game/manual/local-development#using-a-cloudflare-quick-tunnel-optional)
+with `http://127.0.0.1:5173`. In PowerShell, restart Vite allowing only
+the exact hostname Cloudflare assigned.
 
 ```powershell
 $env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS = 'your-tunnel.trycloudflare.com'
 npm run dev -- --host 127.0.0.1
 ```
 
-Paste the full HTTPS address into **Game URL** on [plot.game/dev](https://plot.game/dev).
-The tunnel changes the game URL. Plot remains the parent. Anyone with the
-temporary address can reach the dev server. Stop both processes when done
-and clear the temporary variable with `Remove-Item Env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS`.
-See [Vite’s host rules](https://vite.dev/config/server-options.html#server-allowedhosts).
+Use the full HTTPS address in **Game URL**. Keep `https://plot.game` as
+the production parent. Stop the tunnel and Vite after the test and run
+`Remove-Item Env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` in that shell.
+See [Vite's host rules](https://vite.dev/config/server-options.html#server-allowedhosts).
 
 ## If a player can't load the game
 
-Open the exact **Game URL** directly on that device. Everyone gets the same URL,
-and `localhost` always points to the device opening it. `plot.game/dev` accepts
-any valid HTTP or HTTPS URL: for phones or other computers on your Wi-Fi, use
-your machine’s `Network` LAN address with the server bound to all interfaces
-(`host: true`), or use an HTTPS address such as a development tunnel or hosted
-preview (which also works for remote players). Keep secrets out of the URL.
-
-If the page works directly but Plot gets stuck opening the game, check whether
-the browser prompted for or blocked local network access, blocked the HTTP
-iframe as mixed content, or your host blocked framing. Chrome, Edge, and Brave
-allow local-network HTTP dev games once you approve Local Network Access,
-while Firefox and Safari block non-loopback HTTP iframes inside
-`https://plot.game` as mixed content. On Firefox you can temporarily disable
-mixed-content protection for the tab, or you can use an optional HTTPS tunnel
-(such as a Cloudflare Quick Tunnel) so every browser and phone works without
-certificate setup. See
-[Plot’s local development guide](https://docs.plot.game/manual/local-development#fixing-mixed-content-blocks-on-lan-http-urls)
-for browser workarounds, Cloudflare Quick Tunnel setup, and framing, connection,
-and recovery checks. If the app loads but never connects, check the game console
-for startup errors and confirm the embedded app reaches `await Plot.ready()`.
+First open **Game URL** directly on that device. If it works directly, check
+for blocked local network access, mixed content or framing. Safari, iOS and
+Firefox may need HTTPS. See [choosing a reachable URL](https://docs.plot.game/manual/local-development#choose-an-address-every-player-can-reach).
+If the game loads but never connects, check the console and confirm the iframe
+reaches `await Plot.ready()` in [`src/plot.ts`](../src/plot.ts).

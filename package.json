@@ -8,15 +8,16 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && npm test && vite build",
     "preview": "vite preview",
     "preview:cloudflare": "npm run build && wrangler dev --ip 127.0.0.1 --port 8788",
     "deploy:check": "npm run build && wrangler deploy --dry-run",
     "deploy": "npm run build && wrangler deploy",
+    "test": "node --experimental-strip-types --test examples/tutorial.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@plot.game/sdk": "0.7.1",
+    "@plot.game/sdk": "0.9.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
