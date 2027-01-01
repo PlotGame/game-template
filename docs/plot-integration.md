@@ -1,6 +1,6 @@
 # Integrating a game with Plot
 
-Plot loads one copy of the game per player. The starter demonstrates a session,
+Plot loads one game iframe per player. The starter demonstrates a session,
 a live profile and a roster count. See [how Plot works](https://docs.plot.game/manual/how-plot-games-work)
 for the platform model and the [SDK reference](https://docs.plot.game/reference/)
 for exact signatures. Keep game-specific decisions here as you build.
@@ -15,8 +15,9 @@ for exact signatures. Keep game-specific decisions here as you build.
    `refresh()` waits for the full launch before enabling play. Preserve the
    [production origin check](building-and-deployment.md#check-the-production-build).
 3. [`src/App.tsx`](../src/App.tsx) renders the result. On disconnect, pause
-   actions that need Plot. On recovery, read current snapshots again. A
-   terminal failure offers a relaunch. See [lifecycle and recovery](https://docs.plot.game/manual/lifecycle-and-recovery)
+   actions that need Plot. On reconnect, read current snapshots using the
+   original subscriptions. Call `ready()` again only in a fresh iframe.
+   A terminal failure offers a relaunch. See [lifecycle and recovery](https://docs.plot.game/manual/lifecycle-and-recovery)
    for ordering and [error handling](https://docs.plot.game/manual/error-handling)
    for retry decisions.
 

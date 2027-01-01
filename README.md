@@ -30,9 +30,9 @@ npm ci
 npm run dev
 ```
 
-The lockfile installs [Plot SDK 0.9.0](https://www.npmjs.com/package/@plot.game/sdk/v/0.9.0).
-Opening [localhost:5173](http://localhost:5173/) directly shows the standalone
-layout preview. Use the workbench to connect to Plot.
+`npm ci` installs the [Plot SDK](https://www.npmjs.com/package/@plot.game/sdk)
+version pinned in [package.json](package.json). Open [localhost:5173](http://localhost:5173/)
+to preview the layout or use the workbench to play inside Plot's iframe.
 
 ## Try it with two players
 
