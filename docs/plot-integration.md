@@ -26,8 +26,16 @@ for exact signatures. Keep game-specific decisions here as you build.
 `Plot.connection.isConnected` can be true during local solo play. Start with
 one player. Plot handles bringing the same run online. To add an invite button,
 [open the party UI](https://docs.plot.game/manual/party-and-players#open-plots-profile-or-party-ui)
-from a click and handle rejection. Update the roster when the party changes.
-Keep the current round intact. [Making the game files available offline](https://docs.plot.game/manual/offline-play)
+from a click and handle rejection. Opening Party shows choices. **Start a party**
+keeps the round. **Join party** ends it before checking the destination.
+Update the roster when the party changes.
+
+Plot asks before closing solo play by default. A menu with nothing to lose can
+call [`Plot.setSafeToLeave(true)`](https://docs.plot.game/reference/interfaces/Plot#setsafetoleave)
+after readiness. Set it back to `false` before entering a round or editing
+unsaved progress. Leave the default in place if unsure.
+
+[Making the game files available offline](https://docs.plot.game/manual/offline-play)
 is a separate build choice.
 
 ## Decide what to synchronize
